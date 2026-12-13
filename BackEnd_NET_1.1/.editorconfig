@@ -1,0 +1,5 @@
+root = true
+
+[*.cs]
+# Exceptions take only the data they need (property name, amounts, id); parameterless or message-only constructors would break that.
+dotnet_diagnostic.RCS1194.severity = none

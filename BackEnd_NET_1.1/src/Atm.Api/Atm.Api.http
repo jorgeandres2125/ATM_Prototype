@@ -1,0 +1,59 @@
+@baseUrl = http://localhost:15300/api/v1
+@savings = 019b1a2c-0000-7000-8000-000000001001
+@checking = 019b1a2c-0000-7000-8000-000000001002
+@investment = 019b1a2c-0000-7000-8000-000000001003
+@travel = 019b1a2c-0000-7000-8000-000000001004
+
+### Current user, accounts and total balance
+GET {{baseUrl}}/users/me
+
+### Current user's accounts, paged
+GET {{baseUrl}}/accounts?page=1&pageSize=2
+
+### Deposit
+POST {{baseUrl}}/accounts/{{savings}}/deposits
+Content-Type: application/json
+
+{ "amount": 100.00 }
+
+### Withdrawal
+POST {{baseUrl}}/accounts/{{savings}}/withdrawals
+Content-Type: application/json
+
+{ "amount": 40.25 }
+
+### Withdrawal larger than the balance (422)
+POST {{baseUrl}}/accounts/{{savings}}/withdrawals
+Content-Type: application/json
+
+{ "amount": 1000000.00 }
+
+### Amount with three decimals (400)
+POST {{baseUrl}}/accounts/{{savings}}/deposits
+Content-Type: application/json
+
+{ "amount": 1.001 }
+
+### Unknown field (400)
+POST {{baseUrl}}/accounts/{{savings}}/deposits
+Content-Type: application/json
+
+{ "amount": 1.00, "currency": "USD" }
+
+### Transfer
+POST {{baseUrl}}/transfers
+Content-Type: application/json
+
+{ "sourceAccountId": "{{savings}}", "destinationAccountId": "{{checking}}", "amount": 20.00 }
+
+### Transfer to the same account (400)
+POST {{baseUrl}}/transfers
+Content-Type: application/json
+
+{ "sourceAccountId": "{{savings}}", "destinationAccountId": "{{savings}}", "amount": 20.00 }
+
+### History, newest first
+GET {{baseUrl}}/accounts/{{savings}}/transactions?page=1&pageSize=20
+
+### Unknown account (404)
+GET {{baseUrl}}/accounts/00000000-0000-0000-0000-000000000001/transactions
