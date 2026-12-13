@@ -1,0 +1,103 @@
+@if (state.selectedAccount(); as account) {
+  <section class="card-surface flex flex-col gap-5 p-5" aria-labelledby="operation-title">
+    <header class="flex flex-col gap-1">
+      <h2 id="operation-title" class="text-base font-semibold text-fg">
+        {{ account.name }} <span class="text-sm font-normal text-fg-muted">No. {{ account.number }}</span>
+      </h2>
+      <p class="text-sm text-fg-muted">
+        Available
+        <span class="font-semibold tabular-nums text-fg">{{ account.balance | currency: 'USD' }}</span>
+      </p>
+    </header>
+
+    <div class="grid grid-cols-3 gap-1 rounded-md border border-line bg-surface p-1" role="group" aria-label="Operation type">
+      @for (type of operationTypes; track type) {
+        @let active = operation() === type;
+        <button
+          type="button"
+          class="flex h-9 items-center justify-center gap-1.5 rounded-sm text-sm font-medium transition-colors duration-150"
+          [class.bg-elevated]="active"
+          [class.shadow-low]="active"
+          [class.text-fg]="active"
+          [class.text-fg-muted]="!active"
+          [class.hover:text-fg]="!active"
+          [attr.aria-pressed]="active"
+          [disabled]="state.submitting()"
+          (click)="selectOperation(type)"
+        >
+          <mat-icon
+            class="!h-[18px] !w-[18px] !text-[18px] !leading-[18px]"
+            [class.text-accent-text]="active"
+            aria-hidden="true"
+            >{{ operationIcons[type] }}</mat-icon
+          >
+          {{ type }}
+        </button>
+      }
+    </div>
+
+    <form class="flex flex-col gap-4" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      @if (isTransfer()) {
+        <mat-form-field class="w-full">
+          <mat-label>To account</mat-label>
+          <mat-select formControlName="destinationAccountId">
+            @for (destination of state.destinationAccounts(); track destination.id) {
+              <mat-option [value]="destination.id">
+                {{ destination.name }} ({{ destination.number }}) · {{ destination.balance | currency: 'USD' }}
+              </mat-option>
+            }
+          </mat-select>
+          @if (serverErrors()['destinationAccountId']; as message) {
+            <mat-error>{{ message }}</mat-error>
+          } @else if (form.controls.destinationAccountId.hasError('sameAccount')) {
+            <mat-error>Choose an account other than {{ account.name }}.</mat-error>
+          } @else {
+            <mat-error>Choose the account that receives the money.</mat-error>
+          }
+        </mat-form-field>
+      }
+
+      <mat-form-field class="w-full">
+        <mat-label>Amount</mat-label>
+        <span matTextPrefix class="text-fg-muted">$&nbsp;</span>
+        <input
+          matInput
+          type="number"
+          inputmode="decimal"
+          [min]="minAmount"
+          step="0.01"
+          formControlName="amount"
+          class="[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+        />
+        <mat-hint>Up to 2 decimal places.</mat-hint>
+        @if (serverErrors()['amount']; as message) {
+          <mat-error>{{ message }}</mat-error>
+        } @else if (form.controls.amount.hasError('required')) {
+          <mat-error>Enter an amount.</mat-error>
+        } @else if (form.controls.amount.hasError('min')) {
+          <mat-error>The amount must be greater than 0.</mat-error>
+        } @else if (form.controls.amount.hasError('decimals')) {
+          <mat-error>Use at most 2 decimal places.</mat-error>
+        }
+      </mat-form-field>
+
+      <button
+        type="submit"
+        class="btn btn-primary w-full"
+        [disabled]="state.submitting()"
+        [attr.aria-busy]="state.submitting()"
+      >
+        @if (state.submitting()) {
+          <span
+            class="h-4 w-4 animate-spin rounded-full border-2 border-white/35 border-t-white"
+            aria-hidden="true"
+          ></span>
+          Processing…
+        } @else {
+          <mat-icon class="!h-[18px] !w-[18px] !text-[18px] !leading-[18px]" aria-hidden="true">{{ operationIcons[operation()] }}</mat-icon>
+          {{ submitLabel() }}
+        }
+      </button>
+    </form>
+  </section>
+}

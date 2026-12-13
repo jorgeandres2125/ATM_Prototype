@@ -1,0 +1,48 @@
+<div class="flex flex-col">
+  <header
+    class="flex items-center gap-4 px-6 py-5 text-canvas"
+    [class.bg-warning]="isRuleViolation"
+    [class.bg-danger]="!isRuleViolation"
+  >
+    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-canvas/15" aria-hidden="true">
+      <mat-icon class="icon-filled !h-6 !w-6 !text-[24px] !leading-[24px]">{{ icon }}</mat-icon>
+    </span>
+    <div class="min-w-0">
+      <p class="text-sm font-semibold opacity-80">{{ kindLabel }}</p>
+      <h2 id="error-dialog-title" class="mt-0.5 text-xl font-semibold leading-tight tracking-tight">
+        {{ error.title }}
+      </h2>
+    </div>
+  </header>
+
+  <div class="flex flex-col gap-4 px-6 py-5">
+    <p id="error-dialog-detail" class="text-[0.9375rem] leading-relaxed text-fg">{{ detail() }}</p>
+
+    @if (fieldErrors.length > 0) {
+      <ul class="flex list-disc flex-col gap-1 pl-5 text-sm text-fg-muted">
+        @for (message of fieldErrors; track message) {
+          <li>{{ message }}</li>
+        }
+      </ul>
+    }
+
+    @if (!isRuleViolation && error.incidentId) {
+      <div class="flex flex-col gap-1 rounded-md border border-line bg-surface px-4 py-3">
+        <span class="text-xs text-fg-muted">Incident ID</span>
+        <code class="break-all font-mono text-sm text-fg">{{ error.incidentId }}</code>
+      </div>
+    }
+  </div>
+
+  <footer class="flex flex-col-reverse gap-2 border-t border-line px-6 py-4 sm:flex-row sm:justify-end">
+    @if (!isRuleViolation && error.incidentId) {
+      <button type="button" class="btn btn-secondary" (click)="copyIncidentId()">
+        <mat-icon class="!h-[18px] !w-[18px] !text-[18px] !leading-[18px]" aria-hidden="true">{{
+          copied() ? 'check' : 'content_copy'
+        }}</mat-icon>
+        {{ copied() ? 'Copied' : 'Copy incident ID' }}
+      </button>
+    }
+    <button type="button" class="btn btn-primary min-w-28" mat-dialog-close>Close</button>
+  </footer>
+</div>

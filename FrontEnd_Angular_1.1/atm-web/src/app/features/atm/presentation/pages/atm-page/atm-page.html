@@ -1,0 +1,44 @@
+<div class="flex flex-col gap-6">
+  <app-page-header title="Accounts" [subtitle]="subtitle()" [stats]="stats()" />
+
+  @if (state.loadFailed()) {
+    <div class="card-surface flex flex-col items-center gap-3 px-6 py-12 text-center" role="alert">
+      <span class="flex h-12 w-12 items-center justify-center rounded-full bg-danger-soft text-danger" aria-hidden="true">
+        <mat-icon class="!h-6 !w-6 !text-[24px] !leading-[24px]">cloud_off</mat-icon>
+      </span>
+      <p class="text-sm text-fg-muted">The accounts could not be loaded.</p>
+      <button type="button" class="btn btn-secondary" (click)="state.load()">
+        <mat-icon class="!h-[18px] !w-[18px] !text-[18px] !leading-[18px]" aria-hidden="true">refresh</mat-icon>
+        Try again
+      </button>
+    </div>
+  } @else if (state.user()) {
+    <app-account-list
+      [accounts]="state.accounts()"
+      [selectedAccountId]="state.selectedAccount()?.id ?? null"
+      (accountSelected)="state.selectAccount($event)"
+    />
+
+    <div class="grid grid-cols-1 items-start gap-6 min-[1360px]:grid-cols-[360px_minmax(0,1fr)]">
+      <app-operation-panel class="min-w-0" />
+      <app-transaction-history
+        class="min-w-0"
+        [page]="state.history()"
+        [loading]="state.historyLoading()"
+        [failed]="state.historyFailed()"
+        [accounts]="state.accounts()"
+        (pageChange)="changePage($event)"
+        (retry)="state.retryHistory()"
+      />
+    </div>
+  } @else if (state.userLoading()) {
+    <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-busy="true" aria-label="Loading accounts">
+      @for (card of skeletonCards; track card) {
+        <div class="card-surface flex flex-col gap-3 p-4">
+          <div class="skeleton h-4 w-24"></div>
+          <div class="skeleton h-7 w-32"></div>
+        </div>
+      }
+    </div>
+  }
+</div>
