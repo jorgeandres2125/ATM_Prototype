@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Atm.Domain.Entities;
 using Atm.Domain.Enums;
 using Atm.Infrastructure.Persistence.Seed;
+using Atm.Domain.Business;
 
 namespace Atm.Infrastructure.Persistence.Configurations;
 

@@ -1,7 +1,7 @@
 using System.Globalization;
 using Atm.Domain.Exceptions;
 
-namespace Atm.Domain.Entities;
+namespace Atm.Domain.Business;
 
 /// <summary>
 /// Non-negative amount of money in the single supported currency, with at most two decimal places.

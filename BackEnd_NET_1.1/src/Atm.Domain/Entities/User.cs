@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using Atm.Domain.Utilities;
+using Atm.Domain.Business;
 
 namespace Atm.Domain.Entities;
 

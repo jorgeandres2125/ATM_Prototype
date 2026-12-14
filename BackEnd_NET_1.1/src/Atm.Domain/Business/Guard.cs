@@ -1,6 +1,6 @@
 using Atm.Domain.Exceptions;
 
-namespace Atm.Domain.Utilities;
+namespace Atm.Domain.Business;
 
 /// <summary>
 /// Invariant checks shared by the entities.

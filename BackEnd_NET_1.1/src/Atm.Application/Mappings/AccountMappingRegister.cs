@@ -1,6 +1,7 @@
 using Mapster;
 using Atm.Application.DTOs;
 using Atm.Domain.Entities;
+using Atm.Domain.Business;
 
 namespace Atm.Application.Mappings;
 

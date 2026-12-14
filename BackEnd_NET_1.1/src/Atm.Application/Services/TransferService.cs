@@ -5,9 +5,8 @@ using Atm.Application.Abstractions.Services;
 using Atm.Application.DTOs;
 using Atm.Application.Utilities.Accounts;
 using Atm.Application.Utilities.Validation;
-using Atm.Domain.Entities;
 using Atm.Domain.Interfaces;
-using Atm.Domain.Utilities;
+using Atm.Domain.Business;
 
 namespace Atm.Application.Services;
 

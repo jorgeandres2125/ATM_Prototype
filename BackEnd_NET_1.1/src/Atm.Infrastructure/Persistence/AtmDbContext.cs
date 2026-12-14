@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Atm.Domain.Entities;
 using Atm.Infrastructure.Persistence.Converters;
+using Atm.Domain.Business;
 
 namespace Atm.Infrastructure.Persistence;
 

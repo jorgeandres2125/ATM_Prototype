@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
+using Atm.Domain.Business;
 using Atm.Domain.Enums;
 using Atm.Domain.Exceptions;
-using Atm.Domain.Utilities;
 
 namespace Atm.Domain.Entities;
 

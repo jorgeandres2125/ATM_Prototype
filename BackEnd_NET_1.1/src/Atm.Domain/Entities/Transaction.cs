@@ -1,3 +1,4 @@
+using Atm.Domain.Business;
 using Atm.Domain.Enums;
 
 namespace Atm.Domain.Entities;

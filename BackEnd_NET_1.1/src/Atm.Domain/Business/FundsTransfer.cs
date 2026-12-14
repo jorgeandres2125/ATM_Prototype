@@ -1,7 +1,7 @@
 using Atm.Domain.Entities;
 using Atm.Domain.Exceptions;
 
-namespace Atm.Domain.Utilities;
+namespace Atm.Domain.Business;
 
 /// <summary>
 /// Transfer rule across two account aggregates. It validates both accounts and debits the source

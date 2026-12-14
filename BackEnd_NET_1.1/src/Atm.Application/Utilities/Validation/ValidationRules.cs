@@ -1,6 +1,6 @@
 using System.Globalization;
 using FluentValidation;
-using Atm.Domain.Entities;
+using Atm.Domain.Business;
 
 namespace Atm.Application.Utilities.Validation;
 
