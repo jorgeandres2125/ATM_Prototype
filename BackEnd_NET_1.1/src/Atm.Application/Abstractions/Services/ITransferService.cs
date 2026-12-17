@@ -1,3 +1,4 @@
+using Atm.Application.Commands;
 using Atm.Application.DTOs;
 
 namespace Atm.Application.Abstractions.Services;
@@ -7,5 +8,5 @@ namespace Atm.Application.Abstractions.Services;
 /// </summary>
 public interface ITransferService
 {
-    Task<TransferDto> TransferAsync(TransferRequestDto request, CancellationToken cancellationToken);
+    Task<TransferDto> TransferAsync(TransferCommand command, CancellationToken cancellationToken);
 }

@@ -22,7 +22,7 @@ namespace Atm.Infrastructure.Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Atm.Domain.Entities.Account", b =>
+            modelBuilder.Entity("Atm.Domain.Aggregates.Account", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
@@ -246,7 +246,7 @@ namespace Atm.Infrastructure.Persistence.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Atm.Domain.Entities.Account", b =>
+            modelBuilder.Entity("Atm.Domain.Aggregates.Account", b =>
                 {
                     b.HasOne("Atm.Domain.Entities.User", null)
                         .WithMany()
@@ -258,7 +258,7 @@ namespace Atm.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("Atm.Domain.Entities.Transaction", b =>
                 {
-                    b.HasOne("Atm.Domain.Entities.Account", null)
+                    b.HasOne("Atm.Domain.Aggregates.Account", null)
                         .WithMany()
                         .HasForeignKey("AccountId")
                         .OnDelete(DeleteBehavior.Restrict)

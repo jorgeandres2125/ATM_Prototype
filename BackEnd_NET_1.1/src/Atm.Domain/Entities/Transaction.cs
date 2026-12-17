@@ -1,11 +1,12 @@
-using Atm.Domain.Business;
 using Atm.Domain.Enums;
+using Atm.Domain.Factories;
+using Atm.Domain.ValueObjects;
 
 namespace Atm.Domain.Entities;
 
 /// <summary>
 /// Immutable ledger entry for one balance change, holding the account balance right after it.
-/// Only <see cref="Account"/> creates transactions, and no operation modifies or deletes them.
+/// Only the account aggregate creates transactions, through <see cref="TransactionFactory"/>, and no operation modifies or deletes them.
 /// </summary>
 public class Transaction : Entity
 {
@@ -25,7 +26,7 @@ public class Transaction : Entity
     {
     }
 
-    private Transaction(
+    internal Transaction(
         Guid id,
         Guid accountId,
         TransactionTypeEnum type,
@@ -43,14 +44,4 @@ public class Transaction : Entity
         TransferId = transferId;
         CounterpartyAccountId = counterpartyAccountId;
     }
-
-    internal static Transaction Record(
-        Guid accountId,
-        TransactionTypeEnum type,
-        Money amount,
-        Money balanceAfter,
-        DateTime occurredAt,
-        Guid? transferId = null,
-        Guid? counterpartyAccountId = null) =>
-        new(NewId(), accountId, type, amount, balanceAfter, transferId, counterpartyAccountId, occurredAt);
 }

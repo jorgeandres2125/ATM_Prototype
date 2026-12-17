@@ -1,4 +1,4 @@
-using Atm.Domain.Interfaces;
+using Atm.Domain.DomainServices;
 
 namespace Atm.Infrastructure.Users;
 

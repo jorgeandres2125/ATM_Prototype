@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
-using Atm.Domain.Entities;
-using Atm.Domain.Interfaces;
+using Atm.Domain.Aggregates;
+using Atm.Domain.RepositoryInterfaces;
 using Atm.Infrastructure.Persistence;
 
 namespace Atm.Infrastructure.Repositories.EntityFramework;

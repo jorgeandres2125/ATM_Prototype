@@ -1,6 +1,7 @@
 using Asp.Versioning;
 using Microsoft.AspNetCore.Mvc;
-using Atm.Api.Requests;
+using Atm.Api.Endpoints;
+using Atm.Api.HttpRequests;
 using Atm.Application.Abstractions.Services;
 using Atm.Application.DTOs;
 
@@ -11,7 +12,7 @@ namespace Atm.Api.Controllers;
 /// </summary>
 [ApiController]
 [ApiVersion("1.0")]
-[Route("api/v{version:apiVersion}/transfers")]
+[Route(ApiRoutes.Transfers)]
 [Produces("application/json")]
 public class TransfersController(ITransferService transfers) : ControllerBase
 {
@@ -25,5 +26,5 @@ public class TransfersController(ITransferService transfers) : ControllerBase
     public async Task<ActionResult<TransferDto>> CreateAsync(
         TransferRequest request,
         CancellationToken cancellationToken) =>
-        StatusCode(StatusCodes.Status201Created, await transfers.TransferAsync(request.ToDto(), cancellationToken));
+        StatusCode(StatusCodes.Status201Created, await transfers.TransferAsync(request.ToCommand(), cancellationToken));
 }

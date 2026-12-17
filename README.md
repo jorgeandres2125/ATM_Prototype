@@ -236,10 +236,10 @@ Atm.Api  ──►  Atm.Application  ──►  Atm.Domain
 
 | Project | Responsibility |
 | --- | --- |
-| `Atm.Domain` | Entities (`Account`, `Transaction`, `User`), the `Money` value object, the `FundsTransfer` rule, domain exceptions and ports (`IAccountRepository`, `ITransactionRepository`, `IUnitOfWork`, `ICurrentUser`). No package dependencies. |
-| `Atm.Application` | `IAccountService`, `ITransferService` and `IUserService`, with their implementations. Also input and output DTOs, FluentValidation validators, Mapster mappings and the read port `IAtmReadRepository`. |
+| `Atm.Domain` | Organized by DDD building block: `Aggregates/` (`Account`), `Entities/` (`Entity`, `Transaction`, `User`), `ValueObjects/` (`Money`, `TransferReceipt`), `DomainServices/` (`FundsTransfer`, `ICurrentUser`), `Factories/` (`AccountFactory`, `UserFactory`, `TransactionFactory`, `Guard`) and `RepositoryInterfaces/` (`IAccountRepository`, `ITransactionRepository`, `IUnitOfWork`), plus `Enums/` and `Exceptions/`. No package dependencies. |
+| `Atm.Application` | `UseCases/` (one class per operation: deposit, withdraw, transfer, accounts, history, current user), `ApplicationServices/` (`AccountService`, `TransferService`, `UserService`, which expose the use cases to the API), `Commands/` and `Queries/` (inputs), `DTOs/` (outputs), `Validators/` (FluentValidation), `Mappings/` (Mapster), `Abstractions/` (service interfaces and the read port `IAtmReadRepository`) and `Exceptions/`. |
 | `Atm.Infrastructure` | `AtmDbContext`, entity configurations, EF repositories, `UnitOfWork`, migrations and seed data. |
-| `Atm.Api` | Thin controllers, `GlobalExceptionHandler`, versioning, OpenAPI, CORS, Serilog and the composition root. |
+| `Atm.Api` | `Controllers/` (thin controllers), `Endpoints/` (`ApiRoutes`, every route as a constant), `HttpRequests/` (request models), `Middlewares/` (`GlobalExceptionHandler`) and `Enums/` (`ErrorCodeEnum`), plus versioning, OpenAPI, CORS, Serilog and the composition root. |
 
 ### Frontend: feature-based Clean Architecture
 

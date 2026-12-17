@@ -1,6 +1,7 @@
 using Asp.Versioning;
 using Microsoft.AspNetCore.Mvc;
-using Atm.Api.Requests;
+using Atm.Api.Endpoints;
+using Atm.Api.HttpRequests;
 using Atm.Application.Abstractions.Services;
 using Atm.Application.DTOs;
 
@@ -11,7 +12,7 @@ namespace Atm.Api.Controllers;
 /// </summary>
 [ApiController]
 [ApiVersion("1.0")]
-[Route("api/v{version:apiVersion}/accounts")]
+[Route(ApiRoutes.Accounts)]
 [Produces("application/json")]
 public class AccountsController(IAccountService accounts) : ControllerBase
 {
@@ -22,10 +23,10 @@ public class AccountsController(IAccountService accounts) : ControllerBase
     public async Task<ActionResult<PagedResultDto<AccountDto>>> GetAccountsAsync(
         [FromQuery] PageRequest request,
         CancellationToken cancellationToken) =>
-        Ok(await accounts.GetAccountsAsync(request.ToAccountsDto(), cancellationToken));
+        Ok(await accounts.GetAccountsAsync(request.ToAccountsQuery(), cancellationToken));
 
     /// <summary>Returns one page of the account history, newest first.</summary>
-    [HttpGet("{id:guid}/transactions")]
+    [HttpGet(ApiRoutes.AccountTransactions)]
     [ProducesResponseType<PagedResultDto<TransactionDto>>(StatusCodes.Status200OK)]
     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
@@ -33,10 +34,10 @@ public class AccountsController(IAccountService accounts) : ControllerBase
         Guid id,
         [FromQuery] PageRequest request,
         CancellationToken cancellationToken) =>
-        Ok(await accounts.GetTransactionsAsync(request.ToTransactionsDto(id), cancellationToken));
+        Ok(await accounts.GetTransactionsAsync(request.ToTransactionsQuery(id), cancellationToken));
 
     /// <summary>Deposits an amount into the account. The response BalanceAfter is the new balance.</summary>
-    [HttpPost("{id:guid}/deposits")]
+    [HttpPost(ApiRoutes.AccountDeposits)]
     [ProducesResponseType<TransactionDto>(StatusCodes.Status201Created)]
     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
@@ -45,10 +46,10 @@ public class AccountsController(IAccountService accounts) : ControllerBase
         Guid id,
         AmountRequest request,
         CancellationToken cancellationToken) =>
-        StatusCode(StatusCodes.Status201Created, await accounts.DepositAsync(request.ToDepositDto(id), cancellationToken));
+        StatusCode(StatusCodes.Status201Created, await accounts.DepositAsync(request.ToDepositCommand(id), cancellationToken));
 
     /// <summary>Withdraws an amount from the account if the balance covers it. The response BalanceAfter is the new balance.</summary>
-    [HttpPost("{id:guid}/withdrawals")]
+    [HttpPost(ApiRoutes.AccountWithdrawals)]
     [ProducesResponseType<TransactionDto>(StatusCodes.Status201Created)]
     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
@@ -58,5 +59,5 @@ public class AccountsController(IAccountService accounts) : ControllerBase
         Guid id,
         AmountRequest request,
         CancellationToken cancellationToken) =>
-        StatusCode(StatusCodes.Status201Created, await accounts.WithdrawAsync(request.ToWithdrawDto(id), cancellationToken));
+        StatusCode(StatusCodes.Status201Created, await accounts.WithdrawAsync(request.ToWithdrawCommand(id), cancellationToken));
 }

@@ -28,6 +28,4 @@ public abstract class Entity
     protected Entity()
     {
     }
-
-    protected static Guid NewId() => Guid.CreateVersion7();
 }

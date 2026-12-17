@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using Atm.Domain.Business;
+using Atm.Domain.ValueObjects;
 
 namespace Atm.Infrastructure.Persistence.Converters;
 

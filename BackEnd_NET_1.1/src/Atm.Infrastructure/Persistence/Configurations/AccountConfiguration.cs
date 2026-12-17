@@ -1,8 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Atm.Domain.Aggregates;
 using Atm.Domain.Entities;
+using Atm.Domain.ValueObjects;
 using Atm.Infrastructure.Persistence.Seed;
-using Atm.Domain.Business;
 
 namespace Atm.Infrastructure.Persistence.Configurations;
 

@@ -1,4 +1,4 @@
-using Atm.Domain.Business;
+using Atm.Domain.ValueObjects;
 
 namespace Atm.Domain.Exceptions;
 

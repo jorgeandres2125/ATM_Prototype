@@ -1,5 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-using Atm.Domain.Business;
 
 namespace Atm.Domain.Entities;
 
@@ -21,19 +20,10 @@ public class User : Entity
     {
     }
 
-    private User(Guid id, string name, string email, DateTime createdAt)
+    internal User(Guid id, string name, string email, DateTime createdAt)
         : base(id, createdAt)
     {
         Name = name;
         Email = email;
     }
-
-    public static User Create(string name, string email, DateTime createdAt) =>
-        new(
-            NewId(),
-            Guard.RequiredText(name, nameof(Name), NameMaxLength),
-            Guard.RequiredText(NormalizeEmail(email), nameof(Email), EmailMaxLength),
-            createdAt);
-
-    private static string NormalizeEmail(string? email) => email?.Trim().ToLowerInvariant() ?? string.Empty;
 }

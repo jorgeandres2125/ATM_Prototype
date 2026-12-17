@@ -1,7 +1,7 @@
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Atm.Application.Exceptions;
-using Atm.Domain.Interfaces;
+using Atm.Domain.RepositoryInterfaces;
 
 namespace Atm.Infrastructure.Persistence;
 
